@@ -37,9 +37,11 @@ public class MyHashMap<K,V> implements MyMap<K,V>{
     @Override
     public void put(K key, V value){
         int index = getIndex(key);
+        log.debug("PUT key: {}, value: {}", key, value);
 
         Node<K,V> current = table[index];
         if (size >= capacity * loadFactor){
+            log.warn("Resizing map from {} to {}", capacity, (int) capacity*1.5);
             resize();
         }
         if (current == null){
@@ -63,6 +65,7 @@ public class MyHashMap<K,V> implements MyMap<K,V>{
     @Override
     public V get(K key){
         int index = getIndex(key);
+        log.debug("GET called for key: {}", key);
 
         Node<K,V> current = table[index];
         while (current != null){
@@ -76,6 +79,7 @@ public class MyHashMap<K,V> implements MyMap<K,V>{
 
     @Override
     public void remove(K key){
+        log.debug("REMOVE key: {}", key);
         int index = getIndex(key);
         Node<K,V> current = table[index];
         Node<K,V> prev = null;
@@ -101,6 +105,7 @@ public class MyHashMap<K,V> implements MyMap<K,V>{
         return Math.abs(key.hashCode()) % capacity;
     }
     private void resize(){
+        log.debug("Starting resize operation");
         int newCapacity = (int) (capacity * 1.5);
         Node<K,V>[] newTable = new Node[newCapacity];
 
