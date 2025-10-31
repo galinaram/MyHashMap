@@ -118,16 +118,4 @@ public class MyHashMap<K,V> implements MyMap<K,V>{
         this.table = newTable;
         this.capacity = newCapacity;
     }
-
-    public static void main(String[] args) {
-        MyHashMap<String, Integer> myHashMap = new MyHashMap<>();
-        myHashMap.put("картошка", 10);
-        myHashMap.put("морковка", 20);
-        myHashMap.put("редис", 15);
-
-        System.out.println(myHashMap.get("картошка"));
-        System.out.println(myHashMap.get("морковка"));
-        System.out.println(myHashMap.get("редис"));
-
-    }
 }
